@@ -1,4 +1,4 @@
-name: APK Olustur
+name: APK ve AAB Olustur
 
 on:
   push:
@@ -20,7 +20,7 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.10.2'
+          gradle-version: '8.11.1'
 
       - name: Android projesini hazirla
         run: |
@@ -31,7 +31,7 @@ jobs:
           PKG=$SRC/java/com/merityenmert/efsanediyarlari
           mkdir -p $PKG $SRC/assets $SRC/res/drawable-nodpi
           cp -r oyun/efsane-diyarlari-3d/public/. $SRC/assets/
-          cp $SRC/assets/icon-512.png $SRC/res/drawable-nodpi/ikon.png
+          cp -r oyun/efsane-diyarlari-3d/android-res/. $SRC/res/
           # APK icinde sunucu yok: service worker kaldirilir, oyun dogrudan cevrimdisi baslar
           rm -f $SRC/assets/sw.js
           sed -i "s/location.protocol === 'file:' || !location.host/location.hostname === 'appassets.androidplatform.net' || location.protocol === 'file:' || !location.host/" $SRC/assets/game.js
@@ -49,20 +49,37 @@ jobs:
           DOSYA
 
           cat > $P/build.gradle <<'DOSYA'
-          plugins { id 'com.android.application' version '8.7.3' apply false }
+          plugins { id 'com.android.application' version '8.10.1' apply false }
           DOSYA
 
           cat > $P/app/build.gradle <<'DOSYA'
           plugins { id 'com.android.application' }
           android {
               namespace 'com.merityenmert.efsanediyarlari'
-              compileSdk 35
+              compileSdk 36
               defaultConfig {
                   applicationId 'com.merityenmert.efsanediyarlari'
                   minSdk 24
-                  targetSdk 34
+                  targetSdk 36
                   versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as Integer)
                   versionName '1.0'
+              }
+              signingConfigs {
+                  release {
+                      def ks = System.getenv('KEYSTORE_FILE')
+                      if (ks) {
+                          storeFile file(ks)
+                          storePassword System.getenv('KEYSTORE_PASSWORD')
+                          keyAlias 'upload'
+                          keyPassword System.getenv('KEYSTORE_PASSWORD')
+                      }
+                  }
+              }
+              buildTypes {
+                  release {
+                      minifyEnabled false
+                      signingConfig signingConfigs.release
+                  }
               }
               compileOptions {
                   sourceCompatibility JavaVersion.VERSION_17
@@ -76,8 +93,12 @@ jobs:
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <application
                   android:label="Efsane Diyarları"
-                  android:icon="@drawable/ikon"
+                  android:icon="@mipmap/ic_launcher"
+                  android:allowBackup="false"
+                  android:enableOnBackInvokedCallback="false"
+                  android:appCategory="game"
                   android:hardwareAccelerated="true">
+                  <meta-data android:name="android.webkit.WebView.MetricsOptOut" android:value="true" />
                   <activity
                       android:name=".MainActivity"
                       android:exported="true"
@@ -100,6 +121,12 @@ jobs:
           package com.merityenmert.efsanediyarlari;
 
           import android.app.Activity;
+          import android.graphics.Color;
+          import android.graphics.Insets;
+          import android.os.Build;
+          import android.view.WindowInsets;
+          import android.view.WindowInsetsController;
+          import android.widget.FrameLayout;
           import android.os.Bundle;
           import android.view.View;
           import android.view.WindowManager;
@@ -138,7 +165,19 @@ jobs:
                           }
                       }
                   });
-                  setContentView(web);
+                  // Android 15+ kenardan kenara: kamera centigi ve klavye icin bosluk birak
+                  FrameLayout root = new FrameLayout(this);
+                  root.setBackgroundColor(Color.rgb(8, 13, 21));
+                  root.addView(web);
+                  if (Build.VERSION.SDK_INT >= 30) {
+                      getWindow().setDecorFitsSystemWindows(false);
+                      root.setOnApplyWindowInsetsListener((v, insets) -> {
+                          Insets i = insets.getInsets(WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+                          v.setPadding(i.left, i.top, i.right, i.bottom);
+                          return WindowInsets.CONSUMED;
+                      });
+                  }
+                  setContentView(root);
                   web.loadUrl("https://" + HOST + "/index.html");
               }
 
@@ -155,10 +194,19 @@ jobs:
               @Override
               public void onWindowFocusChanged(boolean focus) {
                   super.onWindowFocusChanged(focus);
-                  if (focus) getWindow().getDecorView().setSystemUiVisibility(
-                          View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_FULLSCREEN
-                          | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                          | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+                  if (!focus) return;
+                  if (Build.VERSION.SDK_INT >= 30) {
+                      WindowInsetsController c = getWindow().getInsetsController();
+                      if (c != null) {
+                          c.hide(WindowInsets.Type.systemBars());
+                          c.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                      }
+                  } else {
+                      getWindow().getDecorView().setSystemUiVisibility(
+                              View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_FULLSCREEN
+                              | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                              | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+                  }
               }
 
               @Override protected void onPause() { web.onPause(); super.onPause(); }
@@ -168,7 +216,7 @@ jobs:
           }
           DOSYA
 
-      - name: APK derle
+      - name: Test APK derle
         run: gradle -p android :app:assembleDebug --no-daemon
 
       - name: APK adini duzenle
@@ -178,4 +226,27 @@ jobs:
         with:
           name: EfsaneDiyarlari-APK
           path: EfsaneDiyarlari.apk
+          if-no-files-found: error
+
+      - name: Play Store paketi (AAB) derle ve imzala
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "::error::Imza sirlari eksik. Settings > Secrets and variables > Actions bolumune KEYSTORE_BASE64 ve KEYSTORE_PASSWORD ekleyin."
+            exit 1
+          fi
+          export KEYSTORE_FILE="$RUNNER_TEMP/upload.p12"
+          printf '%s' "$KEYSTORE_BASE64" | tr -d ' \r\n' | base64 -d > "$KEYSTORE_FILE"
+          gradle -p android :app:bundleRelease --no-daemon
+          jarsigner -verify android/app/build/outputs/bundle/release/app-release.aab
+          cp android/app/build/outputs/bundle/release/app-release.aab EfsaneDiyarlari.aab
+          rm -f "$KEYSTORE_FILE"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EfsaneDiyarlari-PlayStore-AAB
+          path: EfsaneDiyarlari.aab
           if-no-files-found: error
