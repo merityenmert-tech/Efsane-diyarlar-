@@ -62,7 +62,7 @@ jobs:
                   minSdk 24
                   targetSdk 36
                   versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as Integer)
-                  versionName '1.0'
+                  versionName '2.0'
               }
               signingConfigs {
                   release {
@@ -216,11 +216,28 @@ jobs:
           }
           DOSYA
 
-      - name: Test APK derle
-        run: gradle -p android :app:assembleDebug --no-daemon
-
-      - name: APK adini duzenle
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk EfsaneDiyarlari.apk
+      # Telefona kurulan APK her derlemede ayni anahtarla imzalanir; boylece yeni surum
+      # eskisinin uzerine guncellenir ve oyun kaydi silinmez.
+      - name: APK derle ve imzala
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ]; then
+            export KEYSTORE_FILE="$RUNNER_TEMP/upload.p12"
+            printf '%s' "$KEYSTORE_BASE64" | tr -d ' \r\n' | base64 -d > "$KEYSTORE_FILE"
+            gradle -p android :app:assembleRelease --no-daemon
+            APK=android/app/build/outputs/apk/release/app-release.apk
+            APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+            "$APKSIGNER" verify --print-certs "$APK"
+            rm -f "$KEYSTORE_FILE"
+          else
+            echo "::warning::Imza sirlari yok: gecici anahtarli test APK uretiliyor, eskisinin uzerine kurulamaz."
+            gradle -p android :app:assembleDebug --no-daemon
+            APK=android/app/build/outputs/apk/debug/app-debug.apk
+          fi
+          cp "$APK" EfsaneDiyarlari.apk
 
       - uses: actions/upload-artifact@v4
         with:
