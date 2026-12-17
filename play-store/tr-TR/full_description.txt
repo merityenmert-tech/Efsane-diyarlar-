@@ -1,0 +1,40 @@
+Efsane Diyarları, tamamen çevrimdışı oynayabileceğin fantastik bir aksiyon RPG'dir. Irkını ve sınıfını seç, altı Diyar'da ilerle, efsanevi eşyalarını güçlendir; cesaretin varsa Kızıl Kale'yi alıp Kale Lordu ol.
+
+⚔️ KAHRAMANINI SEÇ
+• 3 ırk: İnsan, Ork ve Ölümsüz; her birinin kendine özgü bonusu var
+• 6 sınıf: Savaşçı, Barbar, Okçu, Büyücü, Suikastçı ve Rahip
+• Her sınıfın seviye atladıkça açılan ve güçlenen 6 becerisi
+• Telefonda rahat oynanış için otomatik savaş, can ve mana iksirleri, koşu ve kamera uzaklaştırma
+
+🌍 ALTI DİYARI KEŞFET
+• Güvenli başkentten ormanlara, bataklıklara, çöllere, kanyonlara, buz zirvelerine, volkanlara ve Son Diyar'a yürü
+• Parlayan sınır kapılarından geç ya da Geçit Sunaklarıyla ışınlan
+• Elit canavarları ve dev patronları avla, görevleri takip et, seviyenin çok üstündeki bölgelere dikkat et
+• Canavarlar her Diyar'da güçlenir: kurtlar, devler, liçler, ejderhalar ve kabuslar
+
+🏟️ SAVAŞ ALANLARI
+• Kanlı Arena: 6 tur gladyatöre dayan
+• Derin Zindan: kat kat in, her 5 katta bir patronla savaş, kontrol noktası kaydet
+• Irk savaş bölgeleri: kale sunaklarını ele geçir, savaşları kazan, Irk Puanı topla ve rütbe atla
+• Sancak Savaşı: düşman sancağını çal, süre dolmadan üssüne getir
+• Kızıl Kale kuşatması: müttefik askerlerle kapıyı kır, Kale Komutanı'nı yen, Kale Lordu olarak vergi ve Lord Sandığı topla
+
+🛡️ EŞYA VE GELİŞİM
+• Sıradandan efsaneviye yüzlerce silah, zırh, yüzük ve kolye çeşidi; bonuslu sınıf setleri
+• Demirci sunağında eşyaları +10'a kadar güçlendir, parlayışlarını izle
+• Dükkânlar, simyacı, banka ve Irk Tüccarı
+• Kuşandığın eşyalar karakterinin üzerinde görünür
+
+☁️ İSTEĞE BAĞLI BULUT HESABI
+• Hesap gerekmez: oyunun cihazında saklanır
+• Ücretsiz hesap açarak karakterini yedekle, yeni telefonda geri yükle ve sıralamada yer al
+• Hesabını ve bulut verilerini istediğin zaman oyunun içinden silebilirsin
+
+✅ BİLMEN GEREKENLER
+• Ücretsiz, reklamsız, uygulama içi satın alma yok
+• Türkçe ve İngilizce dil desteği
+• Düşük donanımlı telefonlar için pil tasarrufu ve gölge ayarı
+• Karşılaştığın diğer savaşçıları oyun yönetir (yapay zekâ); çevrimiçi sohbet yoktur
+• Canavarlara karşı fantastik şiddet ve karakterler arası stilize dövüş içerir
+
+Soru ve geri bildirim için: github.com/merityenmert-tech/Efsane-diyarlar-/issues

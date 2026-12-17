@@ -1,0 +1,46 @@
+rules_version = '2';
+// Efsane Diyarları — Cloud Firestore güvenlik kuralları
+// Firebase konsolu → Firestore Database → Rules sekmesine yapıştırıp "Publish" (Yayınla) deyin.
+//
+// saves/{uid}   : karakter yedeği. SADECE sahibi okuyabilir, yazabilir, silebilir.
+// scores/{uid}  : sıralama tablosu (ad, seviye, güç). Herkes okuyabilir (en çok 50 kayıtlık liste), yalnızca sahibi yazar/siler.
+// Diğer her şey kapalıdır.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+
+    match /saves/{uid} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasAll(['data', 't', 'lv', 'pw'])
+        && request.resource.data.keys().hasOnly(['data', 't', 'lv', 'pw', 'best'])
+        && request.resource.data.data is string && request.resource.data.data.size() <= 400000
+        && request.resource.data.t is number
+        && request.resource.data.lv is int && request.resource.data.lv >= 1 && request.resource.data.lv <= 100
+        && request.resource.data.pw is number && request.resource.data.pw >= 0 && request.resource.data.pw <= 1000000
+        && (!('best' in request.resource.data)
+            || (request.resource.data.best is map
+                && request.resource.data.best.keys().hasOnly(['data', 'lv', 'pw', 't'])
+                && request.resource.data.best.data is string && request.resource.data.best.data.size() <= 400000));
+    }
+
+    match /scores/{uid} {
+      allow get: if true;
+      allow list: if request.query.limit <= 50;
+      allow delete: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasAll(['name', 'lv', 'power', 't'])
+        && request.resource.data.keys().hasOnly(['name', 'lv', 'power', 't'])
+        && request.resource.data.name is string && request.resource.data.name.size() >= 1 && request.resource.data.name.size() <= 20
+        && request.resource.data.lv is int && request.resource.data.lv >= 1 && request.resource.data.lv <= 100
+        && request.resource.data.power is number && request.resource.data.power >= 0 && request.resource.data.power <= 1000000
+        && request.resource.data.t is number;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

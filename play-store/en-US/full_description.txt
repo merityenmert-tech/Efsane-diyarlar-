@@ -1,0 +1,40 @@
+Efsane Diyarları is a fantasy action RPG you can play fully offline. Pick a race and a class, fight your way through six Realms, upgrade legendary gear and, if you dare, take the Crimson Castle and become Castle Lord.
+
+⚔️ CHOOSE YOUR HERO
+• 3 races: Human, Orc and Undead, each with its own bonus
+• 6 classes: Warrior, Barbarian, Archer, Mage, Assassin and Priest
+• 6 skills per class that unlock and grow as you level up
+• Auto-battle, health and mana potions, sprinting and a camera zoom for easy phone play
+
+🌍 EXPLORE SIX REALMS
+• Walk from the safe capital through forests, swamps, deserts, canyons, ice peaks, volcanoes and the final Last Realm
+• Cross glowing border gates or teleport with the Gate Altars
+• Hunt elite monsters and giant bosses, follow quests and watch out for zones far above your level
+• Monsters get tougher with every Realm: wolves, giants, liches, dragons and nightmares
+
+🏟️ BATTLEGROUNDS
+• Bloody Arena: survive 6 rounds of gladiators
+• Deep Dungeon: descend floor by floor, face a boss every 5 floors and save checkpoints
+• Faction war zones: capture castle altars and win battles to earn Faction Points and climb the ranks
+• Banner War: steal the enemy banner and carry it home before time runs out
+• Crimson Castle siege: break the gate with your allied soldiers, defeat the Castle Commander and rule the castle as Castle Lord, collecting taxes and the Lord's Chest
+
+🛡️ GEAR AND PROGRESSION
+• Hundreds of weapon, armor, ring and necklace variants from common to legendary, plus class sets with bonuses
+• Upgrade items up to +10 at the blacksmith altar and watch them glow
+• Shops, alchemist, bank and a Faction Merchant
+• The character you see wears the gear you equip
+
+☁️ OPTIONAL CLOUD ACCOUNT
+• No account needed: your game is saved on your device
+• Create a free account to back up your character, restore it on a new phone and appear on the leaderboard
+• You can delete your account and cloud data inside the game at any time
+
+✅ GOOD TO KNOW
+• Free, no ads, no in-app purchases
+• Available in English and Turkish
+• Battery saver and shadow options for low-end phones
+• The other warriors you meet are controlled by the game (AI); there is no online chat
+• Contains fantasy violence against monsters and stylized combat between characters
+
+Questions or feedback? Open an issue at github.com/merityenmert-tech/Efsane-diyarlar-/issues

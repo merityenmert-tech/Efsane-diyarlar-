@@ -1,0 +1,5 @@
+Version 3.4
+• Game is now available in English (switch in Settings or on the start screen)
+• Delete your account and cloud data from inside the game; password reset added
+• Faster, lighter cloud sync and better support for older phones
+• New content from recent updates: Banner War, Deep Dungeon and the Crimson Castle siege
