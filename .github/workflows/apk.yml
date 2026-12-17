@@ -62,7 +62,7 @@ jobs:
                   minSdk 24
                   targetSdk 36
                   versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as Integer)
-                  versionName '3.1'
+                  versionName '3.2'
               }
               signingConfigs {
                   release {
