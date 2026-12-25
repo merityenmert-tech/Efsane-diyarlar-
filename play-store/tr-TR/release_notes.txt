@@ -1,5 +1,6 @@
-Sürüm 3.4
-• Oyun artık İngilizce de oynanabiliyor (Ayarlar'dan ya da başlangıç ekranından değiştir)
-• Hesabını ve bulut verilerini oyunun içinden silebilirsin; şifre sıfırlama eklendi
-• Daha hafif bulut senkronu ve eski telefonlar için iyileştirmeler
-• Son güncellemelerden yeni içerik: Sancak Savaşı, Derin Zindan ve Kızıl Kale kuşatması
+Sürüm 3.6
+• Savaş alanlarına Yükseltme Sunağı ve iksirci eklendi
+• Bölgeler arasındaki görünmez duvarlar kaldırıldı: her yere yürüyerek gidilir
+• Geçit Sunağı'ndan istediğin bölgeye doğrudan ışınlanabilirsin
+• Savaş botları artık barikatlara takılmıyor
+• İngilizce dil desteği, hesap silme ve bulut iyileştirmeleri
