@@ -1,6 +1,7 @@
-Version 3.6
-• Added an Upgrade Altar and a potion seller to the war zones
-• Invisible walls between regions removed: walk anywhere
-• Teleport straight to any region from the Gate Altar
-• War bots no longer get stuck on barricades
-• English language support, account deletion and cloud improvements
+Version 3.7
+• The world has been rebuilt: new trees, houses, castles, water, sky and ground
+• New battle camera keeps your target in view
+• New skill effects, sword trails and hit reactions
+• Cleaner screen: text and buttons no longer overlap
+• Picture quality adapts to the speed of your phone
+• Your existing save is kept

@@ -1,6 +1,7 @@
-Sürüm 3.6
-• Savaş alanlarına Yükseltme Sunağı ve iksirci eklendi
-• Bölgeler arasındaki görünmez duvarlar kaldırıldı: her yere yürüyerek gidilir
-• Geçit Sunağı'ndan istediğin bölgeye doğrudan ışınlanabilirsin
-• Savaş botları artık barikatlara takılmıyor
-• İngilizce dil desteği, hesap silme ve bulut iyileştirmeleri
+Sürüm 3.7
+• Dünya baştan yenilendi: yeni ağaçlar, evler, kaleler, su, gökyüzü ve zemin
+• Yeni savaş kamerası: hedefin her zaman görünür
+• Yeni yetenek efektleri, kılıç izleri ve vuruş tepkisi
+• Daha düzenli ekran: yazılar ve düğmeler üst üste binmez
+• Görüntü kalitesi telefonunun hızına göre ayarlanır
+• Eski kayıtların aynen korunur
