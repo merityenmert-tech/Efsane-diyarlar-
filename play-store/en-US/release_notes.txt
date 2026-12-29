@@ -1,5 +1,5 @@
-Version 3.8
-• Monsters remade from scratch: new dragons, golems, wolves, demons and bosses
+Version 3.9
+• All monsters and bosses remade from scratch: dragons, golems, demons, knights, witches
 • New walking, attack and death animations
 • Rebuilt world: new trees, houses, castles, water and sky
 • New battle camera and skill effects

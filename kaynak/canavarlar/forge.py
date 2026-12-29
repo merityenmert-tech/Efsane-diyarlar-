@@ -35,9 +35,9 @@ class C:
         if m: one(s.mb(b),(-c[0],c[1],c[2]),-1)
     def mb(s,b): return b[:-1]+'R' if b.endswith('L') else b
     # sert parça: boynuz, diş, pençe, diken (kıvrımlı koni)
-    def horn(s,b,pts,rs,z=HORN,n=7,m=False,flat=1.):
-        s.hard.append(('h',b,np.array(pts,float),np.array(rs,float),z,n,flat))
-        if m: q=np.array(pts,float); q[:,0]*=-1; s.hard.append(('h',s.mb(b),q,np.array(rs,float),z,n,flat))
+    def horn(s,b,pts,rs,z=HORN,n=7,m=False,flat=1.,ref=None):
+        s.hard.append(('h',b,np.array(pts,float),np.array(rs,float),z,n,flat,ref))
+        if m: q=np.array(pts,float); q[:,0]*=-1; s.hard.append(('h',s.mb(b),q,np.array(rs,float),z,n,flat,ref))
     def ball(s,b,c,r,z=GLOW,m=False,n=8):
         r=V(r,r,r) if np.isscalar(r) else V(*r); s.hard.append(('b',b,V(*c),r,z,n))
         if m: s.hard.append(('b',s.mb(b),V(-c[0],c[1],c[2]),r,z,n))
@@ -99,9 +99,9 @@ class C:
     def _hard(s,h):
         nb=len(s.bones)
         if h[0]=='h':
-            _,b,P,R,z,n,flat=h; v=[];N=[];f=[]; m=len(P)
+            _,b,P,R,z,n,flat,ref=h; v=[];N=[];f=[]; m=len(P)
             for i in range(m):
-                t=P[min(i+1,m-1)]-P[max(i-1,0)]; t/=np.linalg.norm(t); u=np.cross(t,V(0,1,0) if abs(t[1])<.9 else V(1,0,0)); u/=np.linalg.norm(u); w=np.cross(t,u)
+                t=P[min(i+1,m-1)]-P[max(i-1,0)]; t/=np.linalg.norm(t); u=np.cross(t,V(*ref) if ref is not None else V(0,1,0) if abs(t[1])<.9 else V(1,0,0)); u/=np.linalg.norm(u); w=np.cross(t,u)
                 for j in range(n): a=2*np.pi*j/n; d=u*np.cos(a)+w*np.sin(a)*flat; v.append(P[i]+d*max(R[i],1e-3)); nn=u*np.cos(a)*flat+w*np.sin(a); N.append(nn/np.linalg.norm(nn))
             for i in range(m-1):
                 for j in range(n): a,b2,c,d=i*n+j,i*n+(j+1)%n,(i+1)*n+j,(i+1)*n+(j+1)%n; f+=[[a,c,b2],[b2,c,d]]

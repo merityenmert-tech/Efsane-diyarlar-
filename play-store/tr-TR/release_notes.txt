@@ -1,5 +1,5 @@
-Sürüm 3.8
-• Canavarlar baştan yapıldı: yeni ejderhalar, golemler, kurtlar, iblisler ve bosslar
+Sürüm 3.9
+• Tüm canavarlar ve bosslar baştan yapıldı: ejderhalar, golemler, iblisler, şövalyeler, cadılar
 • Yeni yürüyüş, saldırı ve ölüm hareketleri
 • Dünya yenilendi: yeni ağaçlar, evler, kaleler, su ve gökyüzü
 • Yeni savaş kamerası ve yetenek efektleri
