@@ -1,7 +1,7 @@
-Sürüm 3.7
-• Dünya baştan yenilendi: yeni ağaçlar, evler, kaleler, su, gökyüzü ve zemin
-• Yeni savaş kamerası: hedefin her zaman görünür
-• Yeni yetenek efektleri, kılıç izleri ve vuruş tepkisi
-• Daha düzenli ekran: yazılar ve düğmeler üst üste binmez
-• Görüntü kalitesi telefonunun hızına göre ayarlanır
+Sürüm 3.8
+• Canavarlar baştan yapıldı: yeni ejderhalar, golemler, kurtlar, iblisler ve bosslar
+• Yeni yürüyüş, saldırı ve ölüm hareketleri
+• Dünya yenilendi: yeni ağaçlar, evler, kaleler, su ve gökyüzü
+• Yeni savaş kamerası ve yetenek efektleri
+• Daha düzenli ekran
 • Eski kayıtların aynen korunur
