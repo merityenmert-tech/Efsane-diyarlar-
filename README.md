@@ -1,1 +1,0 @@
-# Efsane-diyarlar-
